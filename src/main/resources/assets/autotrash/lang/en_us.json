@@ -1,0 +1,18 @@
+{
+  "category.autotrash.main": "AutoTrash",
+  "key.categories.autotrash.main": "AutoTrash",
+  "key.autotrash.open_filter": "Open trash filter menu",
+  "key.autotrash.run_dump": "Dump selected blocks to /trash",
+  "screen.autotrash.title": "AutoTrash Filter",
+  "screen.autotrash.search": "Search blocks by name or id",
+  "screen.autotrash.save": "Save",
+  "screen.autotrash.clear": "Clear",
+  "screen.autotrash.close": "Close",
+  "screen.autotrash.selected_count": "Selected: %s",
+  "screen.autotrash.page": "Page %s / %s",
+  "screen.autotrash.no_results": "No blocks found",
+  "message.autotrash.started": "AutoTrash: opening /trash...",
+  "message.autotrash.nofilters": "AutoTrash: no blocks selected.",
+  "message.autotrash.timeout": "AutoTrash: /trash did not open in time.",
+  "message.autotrash.done": "AutoTrash: moved stacks: %s"
+}

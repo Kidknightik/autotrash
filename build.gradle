@@ -1,0 +1,89 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://fabric.fastmcmirror.org/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        def taskNames = project.gradle.startParameter.taskNames
+        def isInitOnly = taskNames.size() == 1 && (taskNames[0] == 'init' || taskNames[0].endsWith(':init'))
+        if (!isInitOnly) {
+            classpath "net.fabricmc:fabric-loom:${project.loom_version}"
+        }
+    }
+}
+
+def requestedTasks = gradle.startParameter.taskNames
+def initOnly = requestedTasks.size() == 1 && (requestedTasks[0] == 'init' || requestedTasks[0].endsWith(':init'))
+
+apply plugin: 'base'
+apply plugin: 'maven-publish'
+if (!initOnly) {
+    apply plugin: 'fabric-loom'
+} else {
+    logger.lifecycle('Skipping Fabric Loom because only `init` task was requested.')
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven { url = 'https://fabric.fastmcmirror.org/' }
+}
+
+if (!initOnly) {
+    dependencies {
+        minecraft "com.mojang:minecraft:${project.minecraft_version}"
+        mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+        modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    }
+
+    java {
+        withSourcesJar()
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = 21
+    }
+
+    processResources {
+        inputs.property 'version', project.version
+
+        filesMatching('fabric.mod.json') {
+            expand 'version': inputs.properties.version
+        }
+    }
+
+    jar {
+        from('LICENSE') {
+            rename { "${it}_${project.base.archivesName.get()}" }
+        }
+    }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                artifactId = project.archives_base_name
+                from components.java
+            }
+        }
+    }
+
+    tasks.register('downloadFabricDeps') {
+        group = 'build setup'
+        description = 'Resolves and downloads all resolvable project dependencies.'
+        doLast {
+            configurations.findAll { it.canBeResolved }.each { it.resolve() }
+        }
+    }
+}

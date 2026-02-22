@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "autotrash",
+  "version": "${version}",
+  "name": "AutoTrash",
+  "description": "Automatically dumps selected block items into /trash.",
+  "authors": [
+    "Kidknightik"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.autotrash.client.AutoTrashClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": ">=1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "category.autotrash.main": "AutoTrash",
+  "key.categories.autotrash.main": "AutoTrash",
+  "key.autotrash.open_filter": "Otkryt menu filtra",
+  "key.autotrash.run_dump": "Sbrosit vybrannye bloki v /trash",
+  "screen.autotrash.title": "Filtr AutoTrash",
+  "screen.autotrash.search": "Poisk bloka po imeni ili id",
+  "screen.autotrash.save": "Sohranit",
+  "screen.autotrash.clear": "Ochistit",
+  "screen.autotrash.close": "Zakryt",
+  "screen.autotrash.selected_count": "Vybrano: %s",
+  "screen.autotrash.page": "Stranica %s / %s",
+  "screen.autotrash.no_results": "Nichego ne naydeno",
+  "message.autotrash.started": "AutoTrash: otkryvayu /trash...",
+  "message.autotrash.nofilters": "AutoTrash: spisok blokov pust.",
+  "message.autotrash.timeout": "AutoTrash: /trash ne otkrylsya vovremya.",
+  "message.autotrash.done": "AutoTrash: pereneseno stakov: %s"
+}
